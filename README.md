@@ -282,7 +282,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 🙏 **Acknowledgments**
 
-- **Grass Team**: For inspiration in DePIN architecture
+
 - **Shardeum Team**: For scalable blockchain infrastructure
 - **DePIN Community**: For guidance and best practices
 - **Open Source Contributors**: For amazing tools and libraries
