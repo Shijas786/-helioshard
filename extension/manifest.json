@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "HelioShard DePIN",
+  "version": "1.0.0",
+  "description": "DePIN browser extension for solar energy data collection and rewards",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "tabs",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "https://api-unstable.shardeum.org/*",
+    "https://*.helioshard.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "HelioShard DePIN"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["popup.js", "popup.css"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+} 

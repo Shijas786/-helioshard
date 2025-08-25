@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HelioShard DePIN</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">☀️</div>
+        <h1>HelioShard</h1>
+      </div>
+      <div class="status-indicator" id="statusIndicator">
+        <div class="status-dot"></div>
+        <span class="status-text">Offline</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Connection Status -->
+      <div class="connection-status" id="connectionStatus">
+        <div class="wallet-info">
+          <span class="wallet-label">Wallet:</span>
+          <span class="wallet-address" id="walletAddress">Not Connected</span>
+        </div>
+        <button class="btn-connect" id="connectBtn">Connect Wallet</button>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">💰</div>
+          <div class="stat-content">
+            <div class="stat-value" id="pointsValue">0</div>
+            <div class="stat-label">Points</div>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">🔌</div>
+          <div class="stat-content">
+            <div class="stat-value" id="devicesValue">0</div>
+            <div class="stat-label">Devices</div>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">⚡</div>
+          <div class="stat-content">
+            <div class="stat-value" id="energyValue">0</div>
+            <div class="stat-label">kWh</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Collection Toggle -->
+      <div class="toggle-section">
+        <div class="toggle-header">
+          <span class="toggle-label">Data Collection</span>
+          <span class="toggle-status" id="toggleStatus">Inactive</span>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="dataCollectionToggle">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="actions-section">
+        <button class="btn-action" id="addDeviceBtn">
+          <span class="action-icon">🔌</span>
+          Add Device
+        </button>
+        
+        <button class="btn-action" id="collectDataBtn">
+          <span class="action-icon">📊</span>
+          Collect Now
+        </button>
+        
+        <button class="btn-action" id="claimRewardsBtn">
+          <span class="action-icon">💰</span>
+          Claim Rewards
+        </button>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="activity-section">
+        <h3 class="section-title">Recent Activity</h3>
+        <div class="activity-list" id="activityList">
+          <div class="activity-item">
+            <span class="activity-icon">📊</span>
+            <span class="activity-text">No recent activity</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <button class="btn-secondary" id="openDashboardBtn">Open Dashboard</button>
+      <button class="btn-secondary" id="settingsBtn">Settings</button>
+    </footer>
+  </div>
+
+  <!-- Add Device Modal -->
+  <div class="modal" id="addDeviceModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add Solar Device</h3>
+        <button class="modal-close" id="closeModal">&times;</button>
+      </div>
+      
+      <form class="device-form" id="deviceForm">
+        <div class="form-group">
+          <label for="deviceName">Device Name</label>
+          <input type="text" id="deviceName" placeholder="e.g., Rooftop Solar Panel" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="deviceCapacity">Capacity (kW)</label>
+          <input type="number" id="deviceCapacity" placeholder="5" min="0.1" max="100" step="0.1" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="deviceLocation">Location</label>
+          <input type="text" id="deviceLocation" placeholder="e.g., San Francisco, CA" required>
+        </div>
+        
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" id="cancelAdd">Cancel</button>
+          <button type="submit" class="btn-primary">Add Device</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html> 
